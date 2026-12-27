@@ -1,0 +1,445 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Даяне. С Новым годом</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{--n:#17100d;--s:#f6f1e6;--g:#ead2ad;--r:#e3b09a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--n);color:var(--s);font:22px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,.h{font-family:"Marck Script",cursive;font-weight:400;line-height:1.15}
+h1{font-size:clamp(52px,13vw,104px)}h2{font-size:clamp(40px,9vw,68px);color:var(--g);margin-bottom:28px}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}body.lock main{visibility:hidden}
+button{font:600 21px "Cormorant Garamond",Georgia,serif;cursor:pointer;border:0;border-radius:40px;padding:14px 34px;background:var(--r);color:var(--n)}
+button:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+#gate{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;background:radial-gradient(circle at 50% 40%,#c9772f33,transparent 70%);transition:opacity 1.2s,visibility 1.2s}
+#gate.off{opacity:0;visibility:hidden}
+section{padding:90px 22px;max-width:980px;margin:auto}
+p{max-width:30em;margin:0 auto 20px}
+.scene{position:relative;max-width:none;height:100svh;min-height:520px;padding:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(transparent,#000 10%,#000 62%,transparent)}
+.scene div{position:relative;z-index:1;padding:0 22px 11vh;text-shadow:0 2px 16px #000}
+.scene .h{font-size:clamp(34px,8vw,60px)}
+.js .rv{opacity:0;transform:translateY(34px);transition:1.2s}.js .rv.in{opacity:1;transform:none}
+figure{background:#fffaf3;color:#3b2a1d;padding:12px 12px 6px;width:min(86%,430px);margin:0 auto 60px;box-shadow:0 22px 50px #0008;rotate:-2.5deg}
+figure:nth-of-type(even){rotate:2.5deg}
+figure img{display:block;width:100%}figcaption{font:28px/1.3 "Marck Script",cursive;padding:12px 4px}
+#heart{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:560px;margin:0 auto 44px}
+#heart img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 28%;border-radius:8px;transition:1.6s cubic-bezier(.2,.8,.2,1)}
+.js #heart:not(.in) img{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(.4)}
+.names p{font:clamp(34px,9vw,58px)/1.4 "Marck Script",cursive;margin:0 auto}.names p:nth-child(odd){color:var(--g);rotate:-3deg}.names p:nth-child(even){color:var(--r);rotate:3deg}
+svg{width:100%;max-width:640px;overflow:visible}svg text{fill:var(--s);font:24px "Marck Script",cursive}
+.chat{width:min(100%,420px);border-radius:22px;margin:30px auto;display:block;box-shadow:0 0 60px #e3b09a55}
+#dreams button{display:block;width:100%;max-width:520px;margin:0 auto 14px;background:#ffffff12;color:var(--s);border:1px solid #ffffff30;transition:.5s}
+#dreams button[aria-pressed=true]{background:var(--g);color:var(--n);box-shadow:0 0 34px #f3c67788}
+#count{font:600 clamp(30px,8vw,52px) "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+#last{display:none}#last.on{display:block;animation:up 2s}
+@keyframes up{from{opacity:0;transform:scale(.85)}}
+#gate h1,#gate p{transition:opacity .5s}#gate.go h1,#gate.go p{opacity:0}
+#env{--w:min(88vw,460px,75vh);position:relative;width:var(--w);height:calc(var(--w)*.667);margin:5vh 0;padding:0;background:none;border-radius:0;perspective:1100px;-webkit-tap-highlight-color:transparent;animation:float 5s ease-in-out infinite;transition:transform 1s}
+@keyframes float{50%{translate:0 -12px;rotate:1deg}}
+#env:before{content:"";position:absolute;left:4%;right:4%;bottom:-34px;height:30px;border-radius:50%;background:#000a;filter:blur(18px)}
+#env>span,#env>svg{position:absolute;display:block}
+.back{inset:0;z-index:1;border-radius:4px;background:linear-gradient(#a98a5e,#d6bd91);box-shadow:0 18px 40px #0009,inset 0 0 30px #6b4a2266}
+.letter{left:5%;right:5%;top:6%;height:88%;z-index:2;background:linear-gradient(160deg,#fffdf8,#f6ead6);color:#8c2438;box-shadow:0 -3px 14px #0004;border-radius:3px;padding-top:6%;transition:transform 1.1s 1s cubic-bezier(.3,.7,.2,1)}
+.letter b{display:block;font:400 calc(var(--w)*.085)/1.2 "Marck Script",cursive}.letter i{display:block;font-size:calc(var(--w)*.05);margin-top:2%}
+.pocket{inset:0;z-index:3;width:100%;height:100%;border-radius:4px}
+.flap{left:0;top:0;width:100%;height:65%;z-index:4;transform-origin:50% 0;filter:drop-shadow(0 5px 5px #4a2a0a55);transition:transform .9s .3s ease-in-out,z-index 0s .75s,filter .9s .3s}
+.flap .ins{opacity:0}.flap path{transition:opacity 0s .75s}
+.seal{z-index:5;left:calc(50% - var(--w)*.09);top:calc(62% - var(--w)*.09);width:calc(var(--w)*.18);height:calc(var(--w)*.18);border-radius:47% 53% 50% 48%/52% 47% 53% 48%;font:calc(var(--w)*.09)/calc(var(--w)*.18) "Marck Script",cursive;color:#e8808c;text-shadow:0 -1px 1px #3d0008,0 1px 1px #ff9aa6;background:radial-gradient(circle at 50% 50%,#a8172b 0 40%,#6d0714 44%,#c22a3f 50%,transparent 53%),radial-gradient(circle at 32% 28%,#e0495c,#9c1024 50%,#5a040f);box-shadow:0 5px 9px #0008,inset 0 -4px 8px #3d000899,inset 0 3px 6px #ff8d9a88;transition:transform .7s,opacity .5s .2s}
+.seal.l{clip-path:polygon(-20% -20%,55% -20%,44% 35%,58% 62%,46% 120%,-20% 120%)}.seal.r{clip-path:polygon(55% -20%,120% -20%,120% 120%,46% 120%,58% 62%,44% 35%)}
+.go#gate #env{animation:none;transform:translateY(9vh)}.go .seal.l{transform:translate(-30px,50px) rotate(-35deg);opacity:0}.go .seal.r{transform:translate(30px,60px) rotate(30deg);opacity:0}
+.go .flap{transform:rotateX(180deg);z-index:1;filter:none}.go .flap .out{opacity:0}.go .flap .ins{opacity:1}
+.go .letter{transform:translateY(-62%)}
+#gate.go.zoom .letter{z-index:6;transform:translateY(-38%) scale(2.6);opacity:0;transition:transform 1.1s ease-in,opacity .5s .6s}
+.fly{position:fixed;left:50%;top:50%;z-index:10;pointer-events:none;animation:fly 2.4s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+main{transition:opacity 1.6s,transform 1.6s}body.lock main{opacity:0;transform:scale(1.08)}
+body{text-shadow:0 1px 8px #000b}figure,.letter,#plate{text-shadow:none}
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 38%,#3b2a20,#17100d 75%)}
+#sky i{position:absolute;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,rgb(var(--c)/.55) 0 52%,rgb(var(--c)/.8) 62%,transparent 71%);animation:glow ease-in-out infinite alternate}
+#sky:after{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes glow{to{opacity:.04;translate:-50% -62%}}@keyframes tw{to{opacity:.3}}
+#wish{--d:min(76vw,330px);display:block;margin:0 auto;padding:0;width:var(--d);background:none;border-radius:0;color:inherit;-webkit-tap-highlight-color:transparent}
+#globe{display:block;position:relative;z-index:1;height:var(--d);border-radius:50%;overflow:hidden;box-shadow:0 0 60px #f3b45a55}
+#globe svg{width:100%;height:100%;max-width:none;overflow:hidden}
+#globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 22% 13% at 31% 19%,#fffc,transparent),radial-gradient(circle at 50% 50%,transparent 58%,#bfe6ff33 67%,#e8f8ff99 71%);box-shadow:inset -16px -18px 36px #0007,inset 8px 10px 22px #fff3}
+#base{display:flex;align-items:center;justify-content:center;width:88%;height:calc(var(--d)*.27);margin:calc(var(--d)*-.07) auto 0;padding-top:4%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);border-top:5px solid #d9ac5c;background:repeating-linear-gradient(177deg,#0000 0 6px,#0003 7px 9px),linear-gradient(90deg,#2b1409,#8a4d24 35%,#a35e2c 50%,#4a240f 85%,#241007)}
+#plate{font:600 calc(var(--d)*.065) "Cormorant Garamond",serif;color:#3a2405;padding:4px 14px;border-radius:5px;background:linear-gradient(135deg,#a97c30,#ffe9ad 40%,#c99a48 70%,#f6d98c);box-shadow:0 2px 5px #0008}
+.fl{fill:#fff;animation:gf linear infinite}@keyframes gf{from{translate:0 -10px}50%{translate:8px 95px}to{translate:-3px 210px}}
+#lamp,#love{animation:tw 1.6s ease-in-out infinite alternate}
+#wish.go{animation:shake .9s 2}#wish.go #globe{box-shadow:0 0 110px 25px #ffb45599;transition:1.5s}
+@keyframes shake{20%{rotate:-7deg}45%{rotate:6deg}70%{rotate:-4deg}}
+@media(min-width:800px){.scene video{left:auto;width:52%;mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(transparent,#000 10%,#000 85%,transparent);mask-composite:intersect}.scene{justify-content:flex-start;align-items:center}.scene div{width:52%;padding:0 40px}}
+@media(prefers-reduced-motion:reduce){canvas{display:none}#heart img{transition:none}}
+
+/* Mobile/Safari stability fixes */
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+main,section,.scene,.scene>div{min-width:0;}
+img,video,canvas,svg{max-width:100%;}
+.scene{
+  isolation:isolate;
+  background-color:var(--n);
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+.scene video{
+  z-index:0;
+  opacity:0;
+  transition:opacity .35s ease;
+  -webkit-mask-image:none;
+  mask-image:none;
+  transform:translateZ(0);
+  -webkit-transform:translateZ(0);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.scene video.ready{opacity:1;}
+.scene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(to bottom,var(--n) 0%,transparent 10%,transparent 62%,var(--n) 100%);
+}
+.scene>div{z-index:2;}
+@media(min-width:800px){
+  .scene{background-size:52% 100%;background-position:right center;}
+  .scene video{
+    left:auto;
+    width:52%;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(transparent,#000 10%,#000 85%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(transparent,#000 10%,#000 85%,transparent);
+    mask-composite:intersect;
+  }
+  .scene::after{display:none;}
+}
+@media(max-width:600px){
+  body{font-size:20px;line-height:1.5;}
+  section{padding:clamp(58px,10vw,74px) clamp(16px,5vw,22px);}
+  .scene{height:100svh;min-height:min(520px,100svh);}
+  .scene>div{width:100%;padding:0 18px calc(8vh + env(safe-area-inset-bottom,0px));}
+  .scene .h{font-size:clamp(30px,8vw,46px);}
+  #gate{padding:calc(24px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));}
+  #env{--w:min(88vw,420px,68svh);}
+
+}
+@supports not (overflow:clip){html,body{overflow-x:hidden;}}
+
+/* Personal 221 lock and letter */
+.memory-clue{
+  max-width:620px;margin:30px auto 0;text-align:left;padding:0 18px;
+  border:1px solid #e3b09a55;border-radius:16px;background:linear-gradient(135deg,#ffffff0d,#e3b09a0a);
+  box-shadow:0 12px 35px #0002;overflow:hidden;
+}
+.memory-clue summary{list-style:none;cursor:pointer;padding:15px 2px;color:var(--g);font-size:19px;display:flex;align-items:center;gap:10px;outline-offset:4px;}
+.memory-clue summary::-webkit-details-marker{display:none}
+.memory-clue summary::after{content:"＋";margin-left:auto;color:var(--r);transition:transform .25s}
+.memory-clue[open] summary::after{content:"－"}
+.clue-mark{color:var(--r);font-size:22px}
+.memory-clue p{max-width:none;margin:0;padding:0 4px 17px;color:#f7ead8;font-size:19px;line-height:1.55}
+.memory-clue strong{color:#f3c677;font-weight:600}
+#secret-lock{max-width:760px;padding-top:100px;padding-bottom:100px}
+.lock-eyebrow{font:600 13px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#e9c58e;margin-bottom:12px}
+#secret-lock h2{margin-bottom:18px}
+.lock-intro{max-width:31em;color:#f2e3cf}
+.lock-stage{max-width:440px;margin:36px auto 0;padding:28px 22px 24px;border:1px solid #d8b77a55;border-radius:26px;background:linear-gradient(150deg,#fffaf00c,#d7a45d12);box-shadow:0 24px 70px #0005,inset 0 1px #fff2;transition:border-color .5s,box-shadow .5s,transform .5s}
+.lock-visual{width:144px;max-width:44vw;margin:0 auto 5px;filter:drop-shadow(0 12px 22px #0007)}
+.lock-visual svg{display:block;width:100%;height:auto;overflow:visible}
+.lock-shackle,.lock-shackle-highlight{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.lock-instruction{font-size:18px;color:#f4e5d1;margin:2px auto 14px}
+.code-display{display:flex;justify-content:center;gap:13px;margin:0 auto 18px}
+.code-cell{width:57px;height:64px;display:grid;place-items:center;border:1px solid #d9b97988;border-radius:13px;background:#130d0b88;color:#f6d89b;font:600 34px/1 "Cormorant Garamond",Georgia,serif;box-shadow:inset 0 2px 8px #0005;transition:background .2s,border-color .2s,transform .2s}
+.code-cell.filled{background:#e6c58b1b;border-color:#f1d49b;color:#fff0c8;transform:translateY(-2px)}
+.number-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-width:280px;margin:0 auto 18px}
+.number-pad .num-key{padding:0;min-height:51px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff20;color:var(--s);font:600 24px/1 "Cormorant Garamond",Georgia,serif;box-shadow:0 3px 10px #0002;transition:background .18s,transform .18s,border-color .18s}
+.number-pad .num-key:active{transform:scale(.94);background:#e8c89133;border-color:#f3d49b}
+.number-pad .num-key-action{color:#f0c58c;background:#e3b09a12}
+.lock-submit{min-width:220px;padding:13px 25px;margin-top:2px;background:linear-gradient(135deg,#f0d7a5,#c28a4b);box-shadow:0 8px 24px #0004;color:#28170e}
+.lock-submit:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
+.lock-submit span{margin-left:7px}
+.lock-feedback{min-height:28px;margin:14px auto 0;color:#e8cda5;font-size:16px}
+.lock-stage.shake{animation:lockShake .45s ease}
+@keyframes lockShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.lock-stage.unlocked{border-color:#f3d49b;box-shadow:0 0 70px #e3b35b2b,inset 0 1px #fff3}
+.lock-stage.unlocked .lock-shackle,.lock-stage.unlocked .lock-shackle-highlight{transform:translate(10px,-18px) rotate(24deg)}
+.secret-letter{max-width:740px;margin:46px auto 0;padding:clamp(25px,5vw,52px);text-align:left;color:#4b3027;background:linear-gradient(145deg,#fffdf7,#f5e8d5);border:1px solid #f7e7c8;border-radius:5px;box-shadow:0 25px 75px #0008;position:relative;overflow:hidden}
+.secret-letter[hidden]{display:none}
+.secret-letter.show{animation:letterReveal 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes letterReveal{from{opacity:0;transform:translateY(36px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.secret-letter::before,.secret-letter::after{content:"";position:absolute;pointer-events:none;border:1px solid #d7b77d66;inset:11px;border-radius:2px}
+.secret-letter::after{inset:16px;border-color:#d7b77d33}
+.letter-topper,.letter-kicker,.secret-letter h3,.letter-copy,.letter-signoff,.letter-bottom{position:relative;z-index:1}
+.letter-topper{text-align:center;color:#b98950;font-size:24px;letter-spacing:.2em;margin-bottom:10px}
+.letter-kicker{text-align:center;color:#9b7650;font:italic 15px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;margin-bottom:8px}
+.secret-letter h3{text-align:center;color:#874b47;font:400 clamp(39px,8vw,56px)/1.1 "Marck Script",cursive;margin-bottom:22px}
+.letter-copy p{max-width:none;color:#4b3027;font:20px/1.72 "Cormorant Garamond",Georgia,serif;margin:0 0 17px;text-align:left}
+.letter-copy .letter-opening{font:400 clamp(27px,5vw,35px)/1.3 "Marck Script",cursive;color:#9b3c4b;text-align:center;margin:0 auto 23px}
+.letter-signoff{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-top:27px;color:#80554a;font:italic 18px/1.4 "Cormorant Garamond",Georgia,serif}
+.letter-signoff strong{font:400 31px/1.25 "Marck Script",cursive;color:#9b3c4b}
+.letter-bottom{text-align:center;margin-top:28px;color:#aa8c69;font:italic 13px/1.4 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em}
+@media(max-width:600px){
+  .memory-clue{padding:0 14px;margin-top:24px}
+  .memory-clue summary{font-size:18px;padding:13px 1px}
+  .memory-clue p{font-size:18px}
+  #secret-lock{padding-top:76px;padding-bottom:76px}
+  .lock-stage{padding:23px 15px 20px;margin-top:28px}
+  .lock-visual{width:126px}
+  .code-cell{width:53px;height:59px}
+  .number-pad{max-width:265px;gap:8px}
+  .number-pad .num-key{min-height:49px}
+  .secret-letter{margin-top:32px;padding:28px 23px}
+  .secret-letter::before{inset:8px}.secret-letter::after{inset:13px}
+  .letter-copy p{font-size:19px;line-height:1.66}
+  .letter-signoff strong{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lock-stage.shake,.secret-letter.show{animation:none}
+  .lock-shackle,.lock-shackle-highlight{transition:none}
+}
+
+</style></head><body class="lock">
+<div id="gate"><h1>Даяна</h1>
+<button id="env" aria-label="Открыть конверт"><span class="back"></span><span class="letter"><b>Для тебя,<br>Сируунсс</b><i>с Новым годом ❤️</i></span>
+<svg class="pocket" viewBox="0 0 300 200"><defs><filter id="p1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="4" result="n"/><feDiffuseLighting in="n" surfaceScale="0.7" lighting-color="#fff" result="l"><feDistantLight azimuth="45" elevation="62"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.14" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter><linearGradient id="gl" x2="1" y2="0"><stop stop-color="#e6d3b0"/><stop offset="1" stop-color="#f4e8d0"/></linearGradient><linearGradient id="gr" x2="1" y2="0"><stop stop-color="#f4e8d0"/><stop offset="1" stop-color="#e2cda7"/></linearGradient><linearGradient id="gb" x2="0" y2="1"><stop stop-color="#fbf1dc"/><stop offset="1" stop-color="#e9d7b4"/></linearGradient></defs>
+<g filter="url(#p1)"><path fill="url(#gl)" d="M0 0L158 108L0 200Z"/><path fill="url(#gr)" d="M300 0L142 108L300 200Z"/></g><g style="filter:drop-shadow(0 -2px 3px #5a3a1855)"><path filter="url(#p1)" fill="url(#gb)" d="M0 200L134 94Q150 83 166 94L300 200Z"/></g></svg>
+<svg class="flap" viewBox="0 0 300 130"><defs><filter id="p2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="4" result="n"/><feDiffuseLighting in="n" surfaceScale="0.7" lighting-color="#fff" result="l"><feDistantLight azimuth="45" elevation="62"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1.14" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter><linearGradient id="gf" x2="0" y2="1"><stop stop-color="#fbf0da"/><stop offset="1" stop-color="#e8d3ac"/></linearGradient><linearGradient id="gi" x2="0" y2="1"><stop stop-color="#b99a6c"/><stop offset="1" stop-color="#dcc59c"/></linearGradient></defs><g filter="url(#p2)"><path class="out" fill="url(#gf)" d="M0 0H300L164 116Q150 128 136 116Z"/><path class="ins" fill="url(#gi)" d="M0 0H300L164 116Q150 128 136 116Z"/></g></svg>
+<span class="seal l">Д</span><span class="seal r">Д</span></button>
+<p>Сируунсс, нажми на конверт</p></div>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="snow"></canvas><audio id="au" src="music.mp3" loop preload="auto"></audio>
+<main>
+<div class="scene"><video data-v="9929"></video><div><h1>С Новым годом, моя Даяна</h1><p class="h">Им сеееер</p><p>Листай вниз ↓</p></div></div>
+<section class="rv"><h2>Привет, Ашхаарссс</h2>
+<p>Я мог просто написать «с Новым годом». Но ты для меня не тот человек, которому хватает одной строчки.</p>
+<p>Мы так долго общаемся через экран. И всё это время ты умудряешься быть ближе, чем многие, кто рядом. С тобой даже обычный вечер становится важным.</p>
+<p>Поэтому я собрал здесь то, на что мне хочется смотреть снова и снова. Тебя.</p>
+<details class="memory-clue rv"><summary><span class="clue-mark">✦</span> Одна маленькая подсказка</summary><p>Ты родилась в <strong>2009</strong>-м, а я — в <strong>2011</strong>-м. Между этими годами спрятана первая цифра нашего маленького секрета. 💫</p></details>
+</section>
+<section id="one"></section>
+<div class="scene"><video data-v="9927"></video><div class="rv"><p class="h">Иногда ты просто смотришь в камеру, а я забываю, что хотел сказать</p></div></div>
+<section id="two"></section>
+<div class="scene"><video data-v="9928"></video><div class="rv"><p class="h">Я скучаю по человеку, которого ещё ни разу не обнял</p></div></div>
+<section><h2 class="rv">Моё сердце состоит из тебя</h2><div id="heart" class="rv"></div>
+<div class="names"><p class="rv">Ашхаарссс</p><p class="rv">Сируунсс</p><p class="rv">Хамоввсс</p><p class="rv">Им сеееер</p><p class="rv">Арменчооиии кяяянк</p></div></section>
+<div class="scene"><video data-v="9935"></video><div class="rv"><p class="h">Ты красивая. Но люблю я не только это, а всю тебя</p></div></div>
+<section id="three"></section>
+<div class="scene"><video data-v="9931"></video><div class="rv"><p class="h">Хочу однажды идти рядом по такой же вечерней улице</p></div></div>
+<section class="rv"><h2>Между нами около 1800 км</h2>
+<svg viewBox="0 0 600 220" role="img" aria-label="Путь от Армении до Брянска"><path id="way" d="M520 175C470 40 250 190 80 45" fill="none" stroke="#e3b09a" stroke-width="3" stroke-dasharray="7 9"/><circle cx="520" cy="175" r="8" fill="#f3c677"/><circle cx="80" cy="45" r="8" fill="#f3c677"/><text x="520" y="212" text-anchor="middle">Армения, я</text><text x="80" y="25" text-anchor="middle">Брянск, ты</text><text font-size="30" text-anchor="middle" dy="8">❤️<animateMotion dur="8s" repeatCount="indefinite"><mpath href="#way"/></animateMotion></text></svg>
+<p>Это много для дороги. Но мало для того, что я к тебе чувствую.</p></section>
+<div class="scene"><video data-v="9930"></video><div class="rv"><p class="h">И даже в самый шумный вечер мои мысли у тебя</p></div></div>
+<section class="rv"><h2>Ты написала мне</h2><p class="h">«Я хочу, чтобы всё, о чём мы говорим, стало реальностью… И обещай, что ты не будешь грустить»</p>
+<img class="chat" src="p/chat.jpg" alt="Сообщения Даяны из переписки" loading="lazy">
+<p>Я тоже этого хочу. И обещаю: когда станет грустно, я не буду прятать это от тебя. Расскажу, и нам обоим станет легче.</p>
+<details class="memory-clue rv"><summary><span class="clue-mark">♡</span> А помнишь, с чего всё началось?</summary><p><strong>21 сентября 2024 года</strong> я оставил тот самый комментарий: «dm mtnes?». Последние две цифры замочка связаны именно с этим днём. 💌</p></details>
+</section>
+<section id="dreams" class="rv"><h2>Наши мечты на 2027</h2><p>Нажми на каждую, чтобы зажечь её.</p>
+<button aria-pressed="false">Наконец-то встретиться</button><button aria-pressed="false">Обняться и долго не отпускать</button><button aria-pressed="false">Гулять, держась за руки</button><button aria-pressed="false">Говорить до утра, глядя в глаза</button><button aria-pressed="false">Встретить следующий Новый год вместе</button></section>
+<section class="rv"><p>До Нового года у тебя в Брянске</p><div id="count"></div></section>
+<section id="secret-lock" class="rv">
+<p class="lock-eyebrow">Только для тебя · маленький секрет</p>
+<h2>Наш маленький секрет</h2>
+<p class="lock-intro">Кажется, ты уже собрала все части нашей истории. Теперь соедини три цифры и открой то, что я приготовил специально для тебя. ❤️</p>
+<div class="lock-stage" id="lock-stage">
+  <div class="lock-visual" aria-hidden="true">
+    <svg viewBox="0 0 180 190" role="img">
+      <defs>
+        <linearGradient id="lockGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".38" stop-color="#d9ad60"/><stop offset=".72" stop-color="#a87534"/><stop offset="1" stop-color="#f5d99b"/></linearGradient>
+        <linearGradient id="lockBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfaa"/><stop offset="1" stop-color="#b77d3d"/></linearGradient>
+        <radialGradient id="lockGlow"><stop stop-color="#ffe8af" stop-opacity=".62"/><stop offset="1" stop-color="#f3c677" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="90" cy="92" r="87" fill="url(#lockGlow)"/>
+      <path class="lock-shackle" d="M55 82V57a35 35 0 0 1 70 0v25" fill="none" stroke="#8e612d" stroke-width="15" stroke-linecap="round"/>
+      <path class="lock-shackle-highlight" d="M55 82V57a35 35 0 0 1 70 0v25" fill="none" stroke="url(#lockGold)" stroke-width="9" stroke-linecap="round"/>
+      <rect x="34" y="76" width="112" height="94" rx="19" fill="url(#lockBody)" stroke="#f2d79f" stroke-width="3"/>
+      <rect x="43" y="85" width="94" height="76" rx="13" fill="none" stroke="#8f5b28" stroke-opacity=".38" stroke-width="2"/>
+      <circle cx="90" cy="116" r="12" fill="#6e431f"/>
+      <path d="M85 125h10l4 22H81z" fill="#6e431f"/>
+      <path d="M52 95q38-22 76 0" fill="none" stroke="#fff2ca" stroke-opacity=".52" stroke-width="4" stroke-linecap="round"/>
+      <path d="M34 148q56 25 112 0" fill="none" stroke="#8b5c2e" stroke-opacity=".28" stroke-width="2"/>
+    </svg>
+  </div>
+  <p class="lock-instruction">Введи три цифры, которые спрятаны в нашей истории</p>
+  <div class="code-display" id="code-display" role="group" aria-label="Введённый код">
+    <span class="code-cell" aria-hidden="true">·</span><span class="code-cell" aria-hidden="true">·</span><span class="code-cell" aria-hidden="true">·</span>
+  </div>
+  <div class="number-pad" id="number-pad" aria-label="Цифровая клавиатура">
+    <button type="button" class="num-key" data-digit="1">1</button><button type="button" class="num-key" data-digit="2">2</button><button type="button" class="num-key" data-digit="3">3</button>
+    <button type="button" class="num-key" data-digit="4">4</button><button type="button" class="num-key" data-digit="5">5</button><button type="button" class="num-key" data-digit="6">6</button>
+    <button type="button" class="num-key" data-digit="7">7</button><button type="button" class="num-key" data-digit="8">8</button><button type="button" class="num-key" data-digit="9">9</button>
+    <button type="button" class="num-key num-key-action" data-action="backspace" aria-label="Удалить последнюю цифру">⌫</button><button type="button" class="num-key" data-digit="0">0</button><button type="button" class="num-key num-key-action" data-action="clear" aria-label="Очистить код">↺</button>
+  </div>
+  <button type="button" class="lock-submit" id="unlock-code" disabled>Открыть замочек <span aria-hidden="true">♡</span></button>
+  <p class="lock-feedback" id="lock-feedback" aria-live="polite">Не торопись, моя хорошая. Все подсказки уже рядом. 🥹</p>
+</div>
+<article class="secret-letter" id="secret-letter" hidden>
+  <div class="letter-topper" aria-hidden="true">✦　♡　✦</div>
+  <p class="letter-kicker">Письмо, которое я приготовил для тебя</p>
+  <h3>Моя хорошая…</h3>
+  <div class="letter-copy">
+    <p class="letter-opening">Оооооооо, ты смогла открыть замочек?! ❤️🥹</p>
+    <p>Ну что, моя хорошая, поздравляю тебя! Ты нашла код, который был выбран совсем не случайно. 🗝️💗</p>
+    <p>Знаешь, иногда я задумываюсь о том, насколько удивительно всё начинается... Когда-то в 2024 году я просто увидел тебя в интернете. И 21 сентября оставил тот самый комментарий: «dm mtnes?»</p>
+    <p>Тогда я даже представить не мог, что однажды буду создавать для тебя целый сайт, прятать в нём секреты, придумывать загадки и писать тебе это письмо. 🥹</p>
+    <p>Казалось бы, обычный комментарий среди тысяч других. Всего несколько слов... Но кто бы мог подумать, что за ними будет столько воспоминаний, эмоций и всего того, что мы имеем сейчас. ❤️</p>
+    <p>Я не знаю, как правильно описать всё, что чувствую, и, возможно, иногда мне просто не хватает слов. Но я хочу, чтобы ты знала одну вещь: ты стала для меня очень особенным человеком. Не просто человеком, с которым можно поговорить или провести время, а человеком, о котором я думаю, которому хочу рассказывать обо всём и чьей улыбке искренне радуюсь. ❤️‍🩹</p>
+    <p>Мне нравится узнавать тебя всё больше и больше, разговаривать с тобой, замечать даже самые маленькие мелочи, смеяться вместе с тобой и просто знать, что ты есть в моей жизни.</p>
+    <p>Мне не хотелось просто написать тебе очередное сообщение. Я хотел создать что-то особенное, что ты сможешь открыть, прочитать и, надеюсь, сохранить в своей памяти. Чтобы однажды, пересматривая этот сайт, ты снова улыбнулась и вспомнила этот момент. 🥺💕</p>
+    <p>Спасибо тебе за то, что ты появилась в моей жизни. За твоё внимание, за наши разговоры, за эмоции и за все моменты, которые стали для меня такими дорогими.</p>
+    <p>И знай, кянк, за этим маленьким сайтом, всеми его фотографиями, видео, анимациями и загадками стоит один человек, который очень-очень хотел увидеть твою улыбку. И если сейчас ты улыбаешься, значит, я уже добился того, чего хотел. )) 🥹❤️</p>
+    <p>Я не знаю, что ждёт нас впереди, но я очень дорожу тем, что у нас есть сейчас. И мне хочется, чтобы впереди у нас было ещё много счастливых моментов, воспоминаний и поводов улыбаться друг другу. ❤️</p>
+  </div>
+  <div class="letter-signoff"><span>С теплом и огромной любовью,</span><strong>твой Арменчооо ❤️🫂</strong></div>
+  <div class="letter-bottom" aria-hidden="true">Сделано с любовью · для тебя</div>
+</article>
+</section>
+<section class="rv"><h2>И последнее</h2><button id="wish" aria-label="Загадай желание"><span id="globe"><svg viewBox="0 0 200 200"><defs><linearGradient id="ns" x2="0" y2="1"><stop stop-color="#06142e"/><stop offset="1" stop-color="#2b6470"/></linearGradient><radialGradient id="wg"><stop stop-color="#ffc05c" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#ns)" d="M0 0H200V200H0Z"/><circle cx="55" cy="48" r="11" fill="#fbeec2"/>
+<path fill="#0c3b35" d="M42 70L60 112H50L68 150H16L34 112H24ZM76 100L90 132H84L96 156H56L68 132H62Z"/>
+<circle id="lamp" cx="146" cy="138" r="38" fill="url(#wg)"/><path fill="#5a2d1c" d="M126 124H170V165H126Z"/><path fill="#eef6fa" d="M119 127L148 100L177 127L170 130L148 111L126 130Z"/><path fill="#ffcf6e" d="M138 132h16v16h-16Z"/><path stroke="#5a2d1c" stroke-width="2" d="M146 132v16M138 140h16"/>
+<path fill="#e6f0f7" d="M0 164Q55 146 104 167T200 160V200H0Z"/>
+<path fill="#1c2b4a" d="M72 178L76 154Q84 146 92 154L96 178Z"/><circle cx="84" cy="143" r="8" fill="#231712"/><path fill="#a8202f" d="M100 178L104 156Q111 149 118 156L124 178Z"/><path fill="#1d100c" d="M103 146Q104 136 111 137Q120 138 119 150L121 163L111 156L103 160Z"/><path stroke="#f3c677" stroke-width="3" d="M77 152h14M105 155h12"/><path stroke="#1c2b4a" stroke-width="3" d="M92 163L105 164"/>
+<path id="love" fill="#ff5a4e" d="M98 130C80 118 85 104 93 105Q97 106 98 111Q99 106 103 105C111 104 116 118 98 130Z"/><g id="flakes"></g></svg></span><span id="base"><span id="plate">Загадай желание</span></span></button>
+<p>Закрой глаза, загадай и коснись шара</p>
+<div id="last" aria-live="polite"><h1>Я люблю тебя</h1><p>Пусть в этом году экран между нами наконец исчезнет. Я очень жду тот день, когда скажу это, глядя тебе в глаза.</p><p class="h">С Новым годом, Арменчооиии кяяянк.<br>Твой Арменчо ❤️</p></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),B=document.body;B.classList.add('js');
+const card=([f,t])=>`<figure class="rv"><img src="p/${f}.jpg" alt="Даяна" loading="lazy"><figcaption>${t}</figcaption></figure>`;
+$('#one').innerHTML=[['IMG005','Закат старался, но смотрел я на тебя'],['IMG000','Золотая осень и моя девочка'],['IMG001','Хамоввсс, эти глаза…'],['IMG_0054','Моё солнце, даже когда жмурится от солнца']].map(card).join('');
+$('#two').innerHTML=[['main','Нежная, как первый снег'],['IMG003','Моя Снежная королева, только тёплая'],['IMG_9926','Горы большие, а взгляд всё равно находит тебя'],['IMG_0055','Тихая, глубокая, моя']].map(card).join('');
+$('#three').innerHTML=[['2','Однажды я хочу быть рядом с тобой в этом кадре'],['4','Как из сказки'],['IMG_9923','Ты ярче всех этих цветов']].map(card).join('');
+const ph='IMG005 3 main IMG001 2 IMG002 IMG003 4 IMG_0055 5 IMG_9923 IMG000 IMG_9924 IMG004 IMG_9925 IMG_0054 IMG_9926'.split(' '),rnd=n=>Math.round(Math.random()*n-n/2);
+let k=0;['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'].forEach((row,y)=>[...row].forEach((q,i)=>{if(q=='X')$('#heart').insertAdjacentHTML('beforeend',`<img src="p/${ph[k++%ph.length]}.jpg" alt="" style="grid-area:${y+1}/${i+1};--x:${rnd(500)}px;--y:${rnd(500)}px;--a:${rnd(120)}deg">`)}));
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const startVideo=v=>{
+ if(v.dataset.started==='1')return;
+ v.dataset.started='1';
+ const playback=v.play();
+ if(playback&&playback.catch)playback.catch(()=>{delete v.dataset.started});
+};
+const vo=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting)startVideo(e.target);
+}),{threshold:.12,rootMargin:'140px 0px'});
+document.querySelectorAll('.scene video').forEach(v=>{
+ v.muted=true;v.loop=true;v.playsInline=true;
+ v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+ v.preload='none';v.poster=`v/${v.dataset.v}.jpg`;
+ v.parentElement.style.backgroundImage=`url("${v.poster}")`;
+ v.addEventListener('playing',()=>v.classList.add('ready'));
+ v.addEventListener('error',()=>v.classList.remove('ready'));
+ v.src=`v/${v.dataset.v}.mp4`;vo.observe(v);
+});
+const au=$('#au');au.loop=true;au.preload='auto';
+history.scrollRestoration='manual';
+$('#env').onclick=function(){this.disabled=true;const musicStart=au.play();if(musicStart&&musicStart.catch)musicStart.catch(err=>console.warn('Не удалось запустить music.mp3:',err));
+const g=$('#gate');g.classList.add('go');
+setTimeout(()=>g.classList.add('zoom'),2300);
+setTimeout(()=>{scrollTo(0,0);g.classList.add('off');B.classList.remove('lock');startVideo(document.querySelector('.scene video'));
+for(let i=0;i<40;i++){const s=document.createElement('span');s.className='fly';s.textContent=['❤️','✨','✨','❄️'][i%4];s.style.cssText=`--x:${Math.random()*100-50}vw;--y:${Math.random()*100-50}vh;font-size:${16+Math.random()*24}px`;B.append(s);setTimeout(()=>s.remove(),2500)}},3100)};
+document.querySelectorAll('#dreams button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.ariaPressed!=='true'));
+const ny=Date.parse('2027-01-01T00:00:00+03:00');
+(function tick(){const t=Math.floor((ny-Date.now())/1000);$('#count').textContent=t>0?`${Math.floor(t/86400)} д ${Math.floor(t/3600)%24} ч ${Math.floor(t/60)%60} мин ${t%60} с`:'Он уже наступил. С Новым годом! 🎄';setTimeout(tick,1000)})();
+const c=$('#snow'),x=c.getContext('2d');let W,H,F=[],P=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+for(let i=0;i<110;i++)F.push([Math.random(),Math.random()*H,Math.random()*2+.6]);
+(function draw(){x.clearRect(0,0,W,H);x.fillStyle='#fffa';for(const f of F){f[1]=(f[1]+f[2]*.45)%H;x.beginPath();x.arc(f[0]*W+Math.sin(f[1]/40)*8,f[1],f[2],0,7);x.fill()}
+P=P.filter(p=>p.y<H+40);for(const p of P){p.x+=p.a;p.y+=p.b;p.b+=.12;x.font=p.s+'px serif';x.fillText(p.c,p.x,p.y)}requestAnimationFrame(draw)})();
+for(let i=0;i<34;i++){const d=document.createElement('i'),s=14+Math.random()**2*90,top=Math.random()<.6;
+d.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${top?Math.random()*26:72+Math.random()*28}%;opacity:${.1+Math.random()*.32};animation-duration:${4+Math.random()*6}s;animation-delay:-${Math.random()*8}s;--c:${['255 190 112','255 220 170','214 128 82','255 240 214'][i%4]}`;$('#sky').append(d)}
+for(let i=0;i<60;i++)$('#flakes').insertAdjacentHTML('beforeend',`<circle class="fl" cx="${Math.random()*200}" r="${.7+Math.random()*1.5}" style="animation-duration:${4+Math.random()*5}s;animation-delay:-${Math.random()*9}s"/>`);
+$('#wish').onclick=function(){this.disabled=true;this.classList.add('go');document.querySelectorAll('.fl').forEach(f=>f.style.animationDuration=1+Math.random()*1.5+'s');
+setTimeout(()=>{$('#last').classList.add('on');for(let i=0;i<130;i++)P.push({x:W/2,y:H*.55,a:Math.random()*12-6,b:-Math.random()*11-2,s:14+Math.random()*22,c:['❤️','✨','❄️'][i%3]});
+for(let i=0;i<36;i++){const s=document.createElement('span');s.className='fly';s.textContent=['❤️','✨','❄️'][i%3];s.style.cssText=`--x:${Math.random()*100-50}vw;--y:${Math.random()*100-50}vh;font-size:${16+Math.random()*22}px`;B.append(s);setTimeout(()=>s.remove(),2500)}
+$('#last').scrollIntoView({behavior:'smooth',block:'center'})},1900)};
+
+
+// The private 221 keepsake lock.
+(function initKeepsakeLock(){
+  const stage = document.getElementById('lock-stage');
+  if (!stage) return;
+  const cells = [...stage.querySelectorAll('.code-cell')];
+  const keypad = document.getElementById('number-pad');
+  const unlockButton = document.getElementById('unlock-code');
+  const feedback = document.getElementById('lock-feedback');
+  const letter = document.getElementById('secret-letter');
+  let entered = '';
+  let isUnlocked = false;
+
+  function renderCode(){
+    cells.forEach((cell, index) => {
+      const filled = index < entered.length;
+      cell.textContent = filled ? entered[index] : '·';
+      cell.classList.toggle('filled', filled);
+    });
+    unlockButton.disabled = entered.length !== 3 || isUnlocked;
+  }
+
+  function addDigit(digit){
+    if (isUnlocked || entered.length >= 3) return;
+    entered += digit;
+    renderCode();
+    feedback.textContent = entered.length === 3 ? 'Кажется, теперь можно попробовать открыть… 💗' : 'Ещё чуть-чуть… ❤️';
+  }
+
+  keypad.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || isUnlocked) return;
+    if (button.dataset.digit !== undefined) addDigit(button.dataset.digit);
+    if (button.dataset.action === 'backspace') {
+      entered = entered.slice(0, -1);
+      renderCode();
+      feedback.textContent = 'Можно попробовать ещё раз. ❤️';
+    }
+    if (button.dataset.action === 'clear') {
+      entered = '';
+      renderCode();
+      feedback.textContent = 'Все цифры стёрты. Подсказки никуда не исчезли. 💌';
+    }
+  });
+
+  unlockButton.addEventListener('click', () => {
+    if (entered.length !== 3 || isUnlocked) return;
+    if (entered !== '221') {
+      feedback.textContent = 'Пока не получилось, моя хорошая. Посмотри на подсказки ещё раз. 🥹';
+      stage.classList.remove('shake');
+      void stage.offsetWidth;
+      stage.classList.add('shake');
+      entered = '';
+      renderCode();
+      return;
+    }
+
+    isUnlocked = true;
+    stage.classList.add('unlocked');
+    keypad.querySelectorAll('button').forEach(button => button.disabled = true);
+    unlockButton.disabled = true;
+    unlockButton.textContent = 'Замочек открыт ❤️';
+    feedback.textContent = 'Ты открыла его… Это письмо я приготовил только для тебя. ❤️';
+    window.setTimeout(() => {
+      letter.hidden = false;
+      requestAnimationFrame(() => letter.classList.add('show'));
+      window.setTimeout(() => letter.scrollIntoView({behavior:'smooth', block:'start'}), 180);
+    }, 850);
+  });
+
+  renderCode();
+})();
+
+</script></body></html>
